@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import type { ReactNode } from 'react';
 // @ts-expect-error CSS import is resolved by the bundler.
@@ -15,7 +16,8 @@ import SalesRecordsPage from './pages/SalesRecordsPage.jsx';
 import SettingsPage from './pages/SettingsPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
-import { getAnyStoredSession, getDefaultPathForRole, getStoredSession } from './lib/auth.ts';
+import { getAnyStoredSession, getDefaultPathForRole, getStoredSession, getStoredSettings } from './lib/auth.ts';
+import { applyThemeSettings } from './lib/theme.ts';
 
 function ProtectedRoute({ children, role, loginPath }: { children: ReactNode; role: 'admin' | 'salesperson'; loginPath: string }) {
   const session = getStoredSession(role);
@@ -33,6 +35,17 @@ function HomeRedirect() {
 }
 
 export default function App() {
+  useEffect(() => {
+    const sync = () => applyThemeSettings(getStoredSettings());
+    sync();
+    window.addEventListener('lumensoft:settings', sync);
+    window.addEventListener('storage', sync);
+    return () => {
+      window.removeEventListener('lumensoft:settings', sync);
+      window.removeEventListener('storage', sync);
+    };
+  }, []);
+
   return (
     <BrowserRouter>
       <Routes>

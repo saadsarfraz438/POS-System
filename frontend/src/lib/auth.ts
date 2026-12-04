@@ -38,7 +38,7 @@ export const ROLE_MENUS = {
 
 export const DEFAULT_SETTINGS = {
   companyName: 'Lumensoft POS',
-  currency: 'PKR',
+  currency: 'Rs',
   taxRate: 0,
   notificationsEnabled: true,
   showRecentSalesChart: true,
@@ -46,6 +46,11 @@ export const DEFAULT_SETTINGS = {
   discountEnabled: true,
   discountMode: 'percentage',
   darkMode: false,
+  theme: 'lumen-daylight',
+  fontPack: 'geometric',
+  glassEffects: true,
+  animationsEnabled: true,
+  compactDensity: false,
 };
 
 const readJson = (key: string, fallback: unknown) => {
