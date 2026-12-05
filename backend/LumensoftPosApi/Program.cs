@@ -30,7 +30,8 @@ builder.Services.AddDbContext<LumensoftDbContext>(options =>
             errorNumbersToAdd: null)));
 
 var authSection = builder.Configuration.GetSection("Auth");
-var signingKey = authSection["SigningKey"] ?? "LumensoftPosApi-Development-Only-Secret-Key-Change-In-Azure";
+var signingKey = authSection["SigningKey"]
+    ?? throw new InvalidOperationException("Auth:SigningKey must be configured.");
 var issuer = authSection["Issuer"] ?? "LumensoftPosApi";
 var audience = authSection["Audience"] ?? "LumensoftPosClient";
 var tokenMinutes = authSection.GetValue<int?>("TokenMinutes") ?? 480;
@@ -603,7 +604,7 @@ END
 static async Task EnsureAdminUserAsync(LumensoftDbContext db, IConfiguration configuration)
 {
     var adminEmail = NormalizeEmail(configuration["Auth:AdminEmail"] ?? "admin@lumensoft.com");
-    var adminPassword = configuration["Auth:AdminPassword"] ?? "Admin@12345";
+    var adminPassword = configuration["Auth:AdminPassword"];
 
     var existing = await db.AppUsers.FirstOrDefaultAsync(user => user.Role == "admin");
     if (existing is not null)
@@ -615,6 +616,11 @@ static async Task EnsureAdminUserAsync(LumensoftDbContext db, IConfiguration con
         }
 
         return;
+    }
+
+    if (string.IsNullOrWhiteSpace(adminPassword))
+    {
+        throw new InvalidOperationException("Auth:AdminPassword must be configured before the initial admin user is created.");
     }
 
     var admin = new AppUser

@@ -17,10 +17,7 @@ It Includes
 
 ---
 ## Test System:
-* To enter or test the system, login by using following **Admin credentials**.
- * Email: 👉 **admin@lumensoft.com** 👈
- * Password: 👉 **Admin@12345** 👈
- * It take 1 minute to login due to cold start
+* Before the first backend startup, configure `Auth:SigningKey` and `Auth:AdminPassword` using .NET user-secrets for local development or environment variables in the hosting service. Choose a unique admin password; do not commit secrets.
 * Enter the admin panel ,create the demo salesperson in salesperson screen.
 * set email and password for salesperson.
 * Go to login page  enter to salesperson panel by login using email and password you gave for demo salesperson.
@@ -146,6 +143,15 @@ Backend:
 ```bash
 cd backend/LumensoftPosApi
 dotnet run
+```
+
+For local development, initialize user-secrets once and set the database connection, JWT signing key, and initial admin password before running the API:
+
+```bash
+dotnet user-secrets init
+dotnet user-secrets set "ConnectionStrings:LumensoftConnection" "<SQL Server connection string>"
+dotnet user-secrets set "Auth:SigningKey" "<long random signing key>"
+dotnet user-secrets set "Auth:AdminPassword" "<unique initial admin password>"
 ```
 
 ---
