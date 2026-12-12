@@ -1,4 +1,4 @@
-# LumenSoft Point of Sale (POS) System
+# Point of Sale (POS) System
 
 A modern, fast, and secure Point of Sale (POS) application designed to streamline retail operations. This system automates checkout processes, tracks inventory in real-time, manages salespersons, and generates detailed sales analytics,the application is built using modern web technologies including React.js for the frontend, ASP.NET Core Web API for the backend, and SQL Server for database management.
 It Includes 
